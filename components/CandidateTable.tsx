@@ -1,68 +1,78 @@
 "use client";
+import { TrashIcon } from "@/components/icons";
 import type { Candidate } from "@/lib/types";
+
 type CandidateTableProps = {
-candidates: Candidate[];
-onChange: (id: string, field: keyof Candidate, value: string) => void;
-onDelete: (id: string) => void;
+  candidates: Candidate[];
+  onChange: (id: string, field: keyof Candidate, value: string) => void;
+  onDelete: (id: string) => void;
 };
-const visibleColumns: Array<{ label: string; key: keyof Candidate; compact?: boolean }> = [
-{ label: "Name", key: "name" },
-{ label: "Mobile", key: "mobile" },
-{ label: "Email", key: "email" },
-{ label: "College", key: "college" },
-{ label: "Branch", key: "branch" },
-{ label: "B.Tech", key: "btechScore", compact: true },
-{ label: "CGPA", key: "cgpa", compact: true },
-{ label: "JEE Rank", key: "jeeRank", compact: true },
-{ label: "JEE %", key: "jeePercentile", compact: true },
-{ label: "Comment", key: "comment" },
-{ label: "Location", key: "location" }
+
+const visibleColumns: Array<{ label: string; key: keyof Candidate; width: string }> = [
+  { label: "Name", key: "name", width: "min-w-[12rem]" },
+  { label: "Mobile", key: "mobile", width: "min-w-[10rem]" },
+  { label: "Email", key: "email", width: "min-w-[14rem]" },
+  { label: "College", key: "college", width: "min-w-[14rem]" },
+  { label: "Branch", key: "branch", width: "min-w-[11rem]" },
+  { label: "B.Tech", key: "btechScore", width: "min-w-[6.5rem]" },
+  { label: "CGPA", key: "cgpa", width: "min-w-[6.5rem]" },
+  { label: "JEE Rank", key: "jeeRank", width: "min-w-[7rem]" },
+  { label: "JEE %", key: "jeePercentile", width: "min-w-[7rem]" },
+  { label: "Comment", key: "comment", width: "min-w-[18rem]" },
+  { label: "Location", key: "location", width: "min-w-[14rem]" }
 ];
+
 export function CandidateTable({ candidates, onChange, onDelete }: CandidateTableProps) {
-if (!candidates.length) {
-return null;
-}
-return (
-<div className="overflow-hidden rounded-md border border-[var(--border)] bg-[var(--surface)] shadow-soft">
-<div className="overflow-x-auto">
-<table className="min-w-[1180px] w-full border-collapse text-left text-sm">
-<thead className="bg-[var(--header-bg)] text-white">
-<tr>
-{visibleColumns.map((column) => (
-<th key={column.key} className={`px-3 py-3 font-semibold ${column.compact ? "w-32" : "w-48"}`}>
-{column.label}
-</th>
-))}
-<th className="w-28 px-3 py-3 font-semibold">Action</th>
-</tr>
-</thead>
-<tbody>
-{candidates.map((candidate, index) => (
-<tr key={candidate.id} className={index % 2 === 0 ? "bg-[var(--surface)]" : "bg-[var(--surface-alt)]"}>
-{visibleColumns.map((column) => (
-<td key={column.key} className="border-t border-[var(--border)] px-3 py-3 align-top">
-<input
-className="field-input"
-value={String(candidate[column.key] ?? "")}
-onChange={(event) => onChange(candidate.id, column.key, event.target.value)}
-aria-label={`${column.label} for ${candidate.fileName}`}
-/>
-</td>
-))}
-<td className="border-t border-[var(--border)] px-3 py-3 align-top">
-<button
-type="button"
-onClick={() => onDelete(candidate.id)}
-className="rounded-md border border-[var(--danger-btn-border)] px-3 py-2 text-sm font-semibold text-[var(--danger-btn-text)] hover:bg-[var(--danger-btn-hover)]"
->
-Delete
-</button>
-</td>
-</tr>
-))}
-</tbody>
-</table>
-</div>
-</div>
-);
+  if (!candidates.length) return null;
+
+  return (
+    <div className="max-h-[70vh] overflow-auto">
+      <table className="w-full border-collapse text-left text-sm">
+        <thead>
+          <tr>
+            <th className="sticky top-0 z-10 w-12 bg-[var(--header-bg)] px-3 py-3 text-xs font-semibold uppercase tracking-wide text-white">#</th>
+            {visibleColumns.map((column) => (
+              <th
+                key={column.key}
+                className={`sticky top-0 z-10 bg-[var(--header-bg)] px-2 py-3 text-xs font-semibold uppercase tracking-wide text-white ${column.width}`}
+              >
+                {column.label}
+              </th>
+            ))}
+            <th className="sticky top-0 z-10 w-24 bg-[var(--header-bg)] px-3 py-3 text-xs font-semibold uppercase tracking-wide text-white">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {candidates.map((candidate, index) => (
+            <tr key={candidate.id} className="border-t border-[var(--border)] odd:bg-[var(--surface)] even:bg-[var(--surface-alt)] hover:bg-[var(--accent-soft)]">
+              <td className="px-3 py-2 align-top text-xs font-semibold tabular-nums text-[var(--text-secondary)]">
+                <span className="mt-2 block">{index + 1}</span>
+              </td>
+              {visibleColumns.map((column) => (
+                <td key={column.key} className="px-1 py-2 align-top">
+                  <input
+                    className="cell-input"
+                    value={String(candidate[column.key] ?? "")}
+                    onChange={(event) => onChange(candidate.id, column.key, event.target.value)}
+                    aria-label={`${column.label} for ${candidate.fileName}`}
+                  />
+                  {column.key === "name" ? (
+                    <span className="block truncate px-2 text-xs text-[var(--text-secondary)]" title={candidate.fileName}>
+                      {candidate.fileName}
+                    </span>
+                  ) : null}
+                </td>
+              ))}
+              <td className="px-3 py-2 align-top">
+                <button type="button" onClick={() => onDelete(candidate.id)} className="btn btn-danger mt-1" aria-label={`Delete ${candidate.fileName}`}>
+                  <TrashIcon width={15} height={15} />
+                  Delete
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
 }

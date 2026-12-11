@@ -1,4 +1,5 @@
 "use client";
+import { MoonIcon, SunIcon } from "@/components/icons";
 import { useTheme } from "@/lib/theme";
 
 export function ThemeToggle() {
@@ -11,10 +12,10 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       aria-label={`Switch to ${isDark ? "light" : "dark"} theme`}
       title={`Switch to ${isDark ? "light" : "dark"} theme`}
-      className="inline-flex min-h-11 items-center gap-2 rounded-md border border-[var(--border-strong)] bg-[var(--surface)] px-4 py-3 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--surface-alt)]"
+      className="btn btn-nav"
     >
-      <span aria-hidden="true">{isDark ? "☀️" : "🌙"}</span>
-      {isDark ? "Light" : "Dark"}
+      {isDark ? <SunIcon /> : <MoonIcon />}
+      <span className="hidden sm:inline">{isDark ? "Light" : "Dark"}</span>
     </button>
   );
 }
