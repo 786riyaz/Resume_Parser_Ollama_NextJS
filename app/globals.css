@@ -103,3 +103,94 @@ button:disabled {
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.16);
 }
+
+/* ---------- Shared UI components ---------- */
+@layer components {
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    padding: 0.5rem 1rem;
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.35);
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover:not(:disabled) {
+    background: var(--accent-hover);
+  }
+  .btn-secondary {
+    background: var(--surface);
+    border-color: var(--border-idle);
+    color: var(--text-primary);
+  }
+  .btn-secondary:hover:not(:disabled) {
+    background: var(--surface-alt);
+    border-color: var(--accent);
+  }
+  .btn-danger {
+    background: transparent;
+    border-color: var(--danger-btn-border);
+    color: var(--danger-btn-text);
+    min-height: 2rem;
+    padding: 0.35rem 0.7rem;
+  }
+  .btn-danger:hover:not(:disabled) {
+    background: var(--danger-btn-hover);
+  }
+  .btn-nav {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.16);
+    color: #fff;
+  }
+  .btn-nav:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.16);
+  }
+  .btn-icon {
+    min-height: 2rem;
+    width: 2rem;
+    padding: 0;
+    border-radius: 0.375rem;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+  }
+
+  .cell-input {
+    width: 100%;
+    min-width: 7rem;
+    padding: 0.4rem 0.5rem;
+    border: 1px solid transparent;
+    border-radius: 0.375rem;
+    background: transparent;
+    color: var(--text-primary);
+    outline: none;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .cell-input:hover {
+    border-color: var(--border);
+  }
+  .cell-input:focus {
+    border-color: var(--accent);
+    background: var(--surface);
+    box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.16);
+  }
+}
