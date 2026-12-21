@@ -94,7 +94,7 @@ function main() {
   console.log("Merging files...");
   mergeFiles(files);
 
-  console.log("Complete Code.txt created successfully!");
+  console.log("AI Resume Parser Complete Code.txt created successfully!");
 }
 
 main();
